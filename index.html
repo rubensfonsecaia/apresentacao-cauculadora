@@ -11,12 +11,15 @@
             --danger-red: #e74c3c;
             --dark-blue: #2c3e50;
             --accent-gold: #f1c40f;
+            --warning-bg: #fff9e6;
+            --warning-border: #f1c40f;
             --light-gray: #f4f7f6;
             --white: #ffffff;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Inter', sans-serif; line-height: 1.6; color: var(--dark-blue); background-color: var(--white); }
         .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        
         /* Hero Section */
         .hero { 
             background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(44, 62, 80, 0.85)), url('https://images.unsplash.com/photo-1503387762-592dea58ef23?q=80&w=2000&auto=format&fit=crop'); 
@@ -28,6 +31,27 @@
         }
         .hero h1 { font-size: 3.5rem; margin-bottom: 20px; font-weight: 900; line-height: 1.1; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
         .hero p { font-size: 1.3rem; margin-bottom: 35px; opacity: 0.95; max-width: 800px; margin-left: auto; margin-right: auto; }
+
+        /* Alerta de Segurança Estilizado */
+        .security-alert {
+            background-color: var(--warning-bg);
+            border: 2px solid var(--warning-border);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px auto;
+            max-width: 800px;
+            text-align: left;
+            color: #856404;
+        }
+        .security-alert h4 { 
+            color: #856404; 
+            font-weight: 800; 
+            margin-bottom: 10px; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px;
+        }
+
         /* Seção O Risco */
         .problem { padding: 80px 0; background-color: #fff; }
         .section-header { text-align: center; margin-bottom: 50px; }
@@ -37,6 +61,7 @@
         .card:hover { transform: translateY(-10px); }
         .card i { font-size: 3rem; color: var(--danger-red); margin-bottom: 20px; }
         .card h3 { margin-bottom: 15px; font-size: 1.5rem; font-weight: 700; }
+
         /* Inteligência Técnica Section */
         .solution { padding: 80px 0; background-color: var(--dark-blue); color: white; }
         .flex-container { display: flex; align-items: center; gap: 50px; flex-wrap: wrap; }
@@ -45,6 +70,7 @@
         .check-list { list-style: none; margin-top: 20px; }
         .check-list li { margin-bottom: 15px; display: flex; align-items: center; font-size: 1.1rem; }
         .check-list li i { color: var(--primary-green); margin-right: 15px; font-size: 1.4rem; }
+
         /* Comparativo Visual */
         .comparison { padding: 80px 0; text-align: center; }
         .bar-container { margin: 50px 0; text-align: left; }
@@ -68,12 +94,14 @@
             animation: pulse 2s infinite; 
             box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4); 
         }
-        /* Tabela */
+
+        /* Módulos */
         .modules { padding: 80px 0; background-color: var(--light-gray); }
         .table-wrapper { overflow-x: auto; margin-top: 40px; }
         table { width: 100%; border-collapse: collapse; background: white; border-radius: 15px; overflow: hidden; }
         th, td { padding: 20px; text-align: left; border-bottom: 1px solid #eee; }
         th { background-color: var(--dark-blue); color: white; text-transform: uppercase; font-size: 0.85rem; }
+
         /* CTA */
         .final-cta { 
             padding: 120px 0; 
@@ -98,16 +126,16 @@
         }
         .btn:hover { transform: translateY(-5px); background-color: #2ecc71; box-shadow: 0 15px 30px rgba(39, 174, 96, 0.5); }
         .price-tag { font-size: 0.9rem; margin-top: 15px; opacity: 0.85; display: block; font-weight: 600; }
+
         @keyframes pulse {
             0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.7); }
             70% { transform: scale(1.02); box-shadow: 0 0 0 15px rgba(39, 174, 96, 0); }
             100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(39, 174, 96, 0); }
         }
+
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.2rem; }
-            .hero p { font-size: 1.1rem; }
             .bar-green { width: 100%; min-width: auto; }
-            .flex-container { text-align: center; }
         }
     </style>
 </head>
@@ -117,7 +145,12 @@
             <h1>Sua Obra Viável por Apenas R$ 10</h1>
             <p>Transforme a incerteza da construção em uma estratégia de investimento lucrativa, sem precisar ser um expert.</p>
             <a href="https://pay.kiwify.com.br/JRY3iKb" class="btn">Quero Construir com ROI Real</a>
-            <span class="price-tag">Acesso imediato e vitalício inclusos</span>
+            
+            <div class="security-alert">
+                <h4><i class="fa-solid fa-triangle-exclamation"></i> AVISO IMPORTANTE SOBRE SEU ACESSO:</h4>
+                <p>Para garantir o recebimento da sua ferramenta, após concluir o pagamento, <strong>permaneça na página</strong> até a confirmação automática. Assim que o pagamento for validado, o seu Link de Acesso Exclusivo será liberado na tela.</p>
+                <p style="margin-top: 10px; font-weight: bold;">Salve este link imediatamente em seus favoritos ou bloco de notas. Por questões de segurança e privacidade, não é possível retornar a esta página ou recuperar o link posteriormente.</p>
+            </div>
         </div>
     </header>
 
@@ -150,7 +183,6 @@
                 </div>
                 <div class="flex-item">
                     <h2>Inteligência Técnica Simplificada</h2>
-                    <p style="margin: 20px 0;">Nossa calculadora condensa anos de expertise em engenharia e finanças em uma interface intuitiva.</p>
                     <ul class="check-list">
                         <li><i class="fa-solid fa-check"></i> Análise de Taxas de Compra (ITBI, Registro e Escritura).</li>
                         <li><i class="fa-solid fa-check"></i> Resultados instantâneos com foco em ROI.</li>
@@ -165,7 +197,6 @@
     <section class="comparison">
         <div class="container">
             <h2 class="section-header" style="color: var(--dark-blue);">O Poder do Planejamento</h2>
-            <p><strong>95% dos erros de orçamento podem ser previstos</strong> antes do primeiro tijolo.</p>
             <div class="bar-container">
                 <div class="bar bar-red">
                     <span>Sem Calculadora (Custo Extra)</span>
@@ -176,7 +207,6 @@
                     <span>R$ 10</span>
                 </div>
             </div>
-            <p style="max-width: 700px; margin: 0 auto; margin-bottom: 30px;">O custo de errar é milhares de vezes maior que o investimento na ferramenta certa.</p>
             <a href="https://pay.kiwify.com.br/JRY3iKb" class="btn">Garantir Meu ROI Agora</a>
         </div>
     </section>
@@ -207,9 +237,13 @@
     <section class="final-cta">
         <div class="container">
             <h2 style="font-size: 2.8rem; margin-bottom: 20px; font-weight: 900;">Garanta Seu Futuro Hoje</h2>
-            <p style="font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9;">Não deixe o acaso decidir o destino do seu dinheiro. Use a tecnologia a seu favor por um preço simbólico.</p>
+            <p style="font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9;">Não deixe o acaso decidir o destino do seu dinheiro.</p>
             <a href="https://pay.kiwify.com.br/JRY3iKb" class="btn">Compre Agora por R$ 10,00</a>
-            <span class="price-tag">Acesso vitalício e atualizações inclusas</span>
+            
+            <div class="security-alert" style="margin-top: 40px; background: rgba(255, 249, 230, 0.1); border-color: rgba(241, 196, 15, 0.5); color: white;">
+                <h4 style="color: var(--accent-gold);"><i class="fa-solid fa-circle-exclamation"></i> ATENÇÃO AO ACESSO:</h4>
+                <p>Após o pagamento, <strong>não feche a página</strong>. Aguarde a confirmação para visualizar seu Link de Acesso Exclusivo. Salve-o imediatamente, pois não há recuperação posterior do link.</p>
+            </div>
         </div>
     </section>
 </body>
